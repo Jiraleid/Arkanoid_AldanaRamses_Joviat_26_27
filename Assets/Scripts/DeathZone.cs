@@ -21,11 +21,22 @@ public class DeathZone : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.name == "Ball")
+        if (other.gameObject.name.Contains("Ball"))
         {
-            Ball b = other.gameObject.GetComponent<Ball>();
-            b.Restart();
-            gm.LifeManager();
+            Ball[] balls = FindObjectsByType<Ball>(FindObjectsSortMode.None);
+
+            if (balls.Length > 1)
+            {
+                Destroy(other.gameObject);
+            }
+            else
+            {
+                Ball b = other.gameObject.GetComponent<Ball>();
+
+                b.Restart();
+
+                gm.LifeManager();
+            }
         }
     }
 }

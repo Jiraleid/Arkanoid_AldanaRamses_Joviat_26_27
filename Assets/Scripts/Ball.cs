@@ -6,6 +6,8 @@ public class Ball : MonoBehaviour
     
     private bool showMessage = false;
     public float speed;
+    public bool piercing = false;
+    public int piercingBricksLeft = 0;
     private Vector3 startPos;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,11 +17,15 @@ public class Ball : MonoBehaviour
         lblMessage.SetActive(false);
     }
 
-    private void PushBall()
+    public void PushBall()
     {
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
-        Vector3 randDirection = Random.insideUnitCircle;
-        rb.AddForce(randDirection.normalized * speed);
+
+        float randomX = Random.Range(-0.3f, 0.3f);
+
+        Vector2 direction = new Vector2(randomX, -1f);
+
+        rb.AddForce(direction.normalized * speed);
     }
 
     // Update is called once per frame
@@ -42,6 +48,15 @@ public class Ball : MonoBehaviour
         showMessage = true;
         lblMessage.SetActive(true);
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Player player = collision.gameObject.GetComponent<Player>();
 
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
 
+            rb.linearVelocity += new Vector2(player.currentDirection * 2f, 0);
+        }
+    }
 }
